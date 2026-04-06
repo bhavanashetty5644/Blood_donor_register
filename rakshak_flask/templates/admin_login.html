@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}Admin Portal — RAKSHAK{% endblock %}
+
+{% block content %}
+<div class="auth-page-wrap">
+  <div class="container h-100 d-flex align-items-center justify-content-center">
+    <div class="glass-card auth-card" style="max-width: 440px; width: 100%;">
+      
+      <!-- LOGO / HEADER -->
+      <div class="text-center mb-4">
+        <div class="auth-icon mb-3" style="background: rgba(220,38,38,0.2); border-color: rgba(220,38,38,0.4);">
+          <i class="bi bi-shield-lock-fill text-danger"></i>
+        </div>
+        <h2 class="auth-title">Admin Access</h2>
+        <p class="auth-subtitle">Authorized Personnel Only</p>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <form method="POST" action="{{ url_for('admin.login') }}">
+        <div class="mb-3">
+          <label class="form-label text-white-50 small fw-600">ADMIN EMAIL</label>
+          <div class="input-group-glass">
+            <i class="bi bi-person-badge"></i>
+            <input type="email" name="email" class="glass-input" placeholder="admin@rakshak.in" required autofocus>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label text-white-50 small fw-600">SECRET PASSWORD</label>
+          <div class="input-group-glass">
+            <i class="bi bi-shield-lock"></i>
+            <input type="password" name="password" class="glass-input" placeholder="••••••••" required>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-royal w-100 mb-3" style="font-weight: 700; height: 52px;">
+          <i class="bi bi-unlock-fill me-2"></i> Access Dashboard
+        </button>
+
+        <div class="text-center mt-4 pt-3 border-top border-white-5 border-opacity-10">
+          <a href="{{ url_for('index') }}" class="text-decoration-none text-white-50 small hover-white">
+            <i class="bi bi-arrow-left me-1"></i> Back to Homepage
+          </a>
+        </div>
+      </form>
+
+    </div>
+  </div>
+</div>
+
+<style>
+/* ─── AUTH PAGE WRAP ─── */
+.auth-page-wrap {
+  min-height: 100vh;
+  background: radial-gradient(circle at top right, #3d0000 0%, #0d0d0d 60%);
+  padding: 100px 0 50px;
+}
+.glass-card {
+  background: rgba(255,255,255,0.03);
+  backdrop-filter: blur(25px);
+  border: 1px solid rgba(255,255,255,0.07);
+  box-shadow: 0 40px 100px rgba(0,0,0,0.5);
+  border-radius: 28px;
+  padding: 48px;
+}
+.auth-icon {
+  width: 72px; height: 72px;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px;
+  margin: 0 auto;
+}
+.auth-title { font-size: 28px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+.auth-subtitle { color: rgba(255,255,255,0.4); font-size: 14px; }
+
+/* INPUT STYLES */
+.input-group-glass {
+  position: relative;
+  display: flex; align-items: center;
+}
+.input-group-glass i {
+  position: absolute; left: 16px;
+  color: rgba(255,255,255,0.3); font-size: 18px;
+}
+.glass-input {
+  width: 100%;
+  background: rgba(255,255,255,0.04) !important;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px;
+  padding: 14px 16px 14px 48px;
+  color: #fff !important;
+  font-size: 15px;
+  transition: all 0.3s;
+}
+.glass-input:focus {
+  border-color: #dc2626;
+  background: rgba(255,255,255,0.08) !important;
+  box-shadow: 0 0 0 4px rgba(220,38,38,0.15);
+  outline: none;
+}
+.btn-royal {
+  background: linear-gradient(135deg, #dc2626, #991b1b);
+  border: none; border-radius: 14px; color: #fff;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.btn-royal:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(220,38,38,0.4);
+}
+.hover-white:hover { color: #fff !important; }
+</style>
+{% endblock %}

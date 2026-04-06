@@ -1,0 +1,437 @@
+/* ============================================================
+   RAKSHAK — Global Stylesheet
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --red:        #dc2626;
+  --red-dark:   #b91c1c;
+  --red-light:  #ef4444;
+  --bg-dark:    #0d0d0d;
+  --bg-card:    rgba(255,255,255,0.04);
+  --glass-border: rgba(255,255,255,0.08);
+  --glass-blur: blur(20px);
+  --text-muted: rgba(255,255,255,0.5);
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg-dark);
+  color: #fff;
+  min-height: 100vh;
+}
+
+/* ─── GLASS NAV ─── */
+.glass-nav {
+  background: rgba(10,10,10,0.75) !important;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+.brand-name { font-size: 22px; font-weight: 900; letter-spacing: 2px; }
+.brand-drop { font-size: 24px; }
+.navbar-toggler:focus { box-shadow: none; }
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.75%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* ─── FLASH TOASTS ─── */
+.flash-container {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  z-index: 9999;
+  max-width: 380px;
+  width: calc(100vw - 40px);
+}
+.flash-toast {
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+  border: none;
+}
+
+/* ─── PAGE WRAPPER (for pages with navbar) ─── */
+.page-wrap {
+  min-height: 100vh;
+  padding-top: 80px;
+  background: linear-gradient(160deg, #0d0d0d 0%, #1a0000 50%, #0d0d0d 100%);
+}
+
+/* ─── AUTH GLASS CARD ─── */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  padding-top: 90px;
+  background: linear-gradient(135deg, #0d0d0d 0%, #1a0000 40%, #3d0000 70%, #1a0000 100%);
+  position: relative;
+  overflow: hidden;
+}
+.auth-page::before {
+  content: '';
+  position: absolute;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(220,38,38,0.2) 0%, transparent 70%);
+  top: -100px; right: -100px;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.auth-page::after {
+  content: '';
+  position: absolute;
+  width: 350px; height: 350px;
+  background: radial-gradient(circle, rgba(220,38,38,0.12) 0%, transparent 70%);
+  bottom: -80px; left: -80px;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.auth-card {
+  width: 100%;
+  max-width: 480px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 24px;
+  padding: 40px 36px;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+}
+.auth-card-wide { max-width: 580px; }
+.auth-logo {
+  font-size: 36px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: #fff;
+  margin-bottom: 4px;
+}
+.auth-tagline { color: var(--text-muted); font-size: 14px; margin-bottom: 28px; }
+.auth-heading { font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+.auth-sub { color: var(--text-muted); font-size: 14px; margin-bottom: 24px; }
+
+/* ─── GLASS INPUTS ─── */
+.glass-input {
+  background: rgba(255,255,255,0.07) !important;
+  border: 1px solid rgba(255,255,255,0.12) !important;
+  border-radius: 10px !important;
+  color: #fff !important;
+  padding: 12px 16px !important;
+  font-size: 14px !important;
+  transition: all 0.2s !important;
+  width: 100%;
+}
+.glass-input::placeholder { color: rgba(255,255,255,0.35) !important; }
+.glass-input:focus {
+  background: rgba(255,255,255,0.1) !important;
+  border-color: rgba(220,38,38,0.5) !important;
+  box-shadow: 0 0 0 3px rgba(220,38,38,0.15) !important;
+  outline: none !important;
+  color: #fff !important;
+}
+.glass-select {
+  background: rgba(255,255,255,0.07) !important;
+  border: 1px solid rgba(255,255,255,0.12) !important;
+  border-radius: 10px !important;
+  color: #fff !important;
+  padding: 12px 16px !important;
+  font-size: 14px !important;
+  width: 100%;
+}
+.glass-select option { background: #1a1a1a; color: #fff; }
+.glass-select:focus {
+  border-color: rgba(220,38,38,0.5) !important;
+  box-shadow: 0 0 0 3px rgba(220,38,38,0.15) !important;
+  outline: none !important;
+}
+.form-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 6px;
+}
+
+/* ─── BUTTONS ─── */
+.btn-rakshak {
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 28px;
+  font-weight: 700;
+  font-size: 15px;
+  width: 100%;
+  transition: all 0.3s;
+  box-shadow: 0 6px 20px rgba(220,38,38,0.3);
+}
+.btn-rakshak:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(220,38,38,0.5);
+  color: #fff;
+}
+.btn-rakshak:active { transform: translateY(0); }
+.btn-rakshak:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn-glass {
+  background: rgba(255,255,255,0.07);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 10px;
+  padding: 10px 20px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.2s;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.btn-glass:hover {
+  background: rgba(255,255,255,0.12);
+  border-color: rgba(255,255,255,0.25);
+  color: #fff;
+}
+.btn-danger-glass {
+  background: rgba(220,38,38,0.1);
+  color: #ef4444;
+  border: 1px solid rgba(220,38,38,0.25);
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-weight: 600;
+  font-size: 13px;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+.btn-danger-glass:hover {
+  background: rgba(220,38,38,0.2);
+  border-color: rgba(220,38,38,0.5);
+  color: #ef4444;
+}
+
+/* ─── GLASS PANEL ─── */
+.glass-panel {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+  padding: 28px;
+  backdrop-filter: blur(10px);
+}
+
+/* ─── STATS CARDS ─── */
+.stat-card {
+  background: rgba(220,38,38,0.08);
+  border: 1px solid rgba(220,38,38,0.2);
+  border-radius: 16px;
+  padding: 24px 20px;
+  text-align: center;
+  transition: all 0.3s;
+}
+.stat-card:hover {
+  background: rgba(220,38,38,0.14);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 35px rgba(220,38,38,0.2);
+}
+.stat-num {
+  font-size: 36px;
+  font-weight: 900;
+  color: #ef4444;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.stat-label {
+  font-size: 12px;
+  color: rgba(255,255,255,0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+
+/* ─── DONOR TABLE ─── */
+.glass-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 6px;
+}
+.glass-table thead th {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(255,255,255,0.4);
+  padding: 10px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.glass-table tbody tr {
+  background: rgba(255,255,255,0.03);
+  transition: background 0.2s;
+}
+.glass-table tbody tr:hover { background: rgba(255,255,255,0.07); }
+.glass-table tbody td {
+  padding: 14px 16px;
+  font-size: 14px;
+  color: rgba(255,255,255,0.85);
+  border-top: 1px solid rgba(255,255,255,0.05);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.glass-table tbody td:first-child {
+  border-radius: 10px 0 0 10px;
+  border-left: 1px solid rgba(255,255,255,0.05);
+}
+.glass-table tbody td:last-child {
+  border-radius: 0 10px 10px 0;
+  border-right: 1px solid rgba(255,255,255,0.05);
+}
+
+/* ─── BLOOD GROUP BADGE ─── */
+.blood-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(220,38,38,0.2), rgba(220,38,38,0.05));
+  border: 1px solid rgba(220,38,38,0.35);
+  color: #ef4444;
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-weight: 800;
+  font-size: 13px;
+  min-width: 44px;
+}
+
+/* ─── STATUS BADGE ─── */
+.badge-available {
+  background: rgba(16,185,129,0.15);
+  color: #10b981;
+  border: 1px solid rgba(16,185,129,0.3);
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.badge-unavailable {
+  background: rgba(107,114,128,0.15);
+  color: rgba(255,255,255,0.4);
+  border: 1px solid rgba(107,114,128,0.2);
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.badge-verified {
+  background: rgba(59,130,246,0.15);
+  color: #60a5fa;
+  border: 1px solid rgba(59,130,246,0.3);
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.badge-pending {
+  background: rgba(245,158,11,0.15);
+  color: #f59e0b;
+  border: 1px solid rgba(245,158,11,0.3);
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* ─── SECTION LABELS ─── */
+.section-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #ef4444;
+  margin-bottom: 8px;
+}
+.section-heading {
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 800;
+  color: #fff;
+}
+.divider {
+  border-color: rgba(255,255,255,0.07);
+  margin: 28px 0;
+}
+
+/* ─── OTP INPUT ─── */
+.otp-input {
+  font-size: 28px !important;
+  font-weight: 900 !important;
+  text-align: center !important;
+  letter-spacing: 10px !important;
+  padding: 16px !important;
+  font-family: monospace !important;
+}
+
+/* ─── DONOR CARD (search results) ─── */
+.donor-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 22px;
+  transition: all 0.3s;
+}
+.donor-card:hover {
+  background: rgba(220,38,38,0.07);
+  border-color: rgba(220,38,38,0.25);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 35px rgba(220,38,38,0.12);
+}
+.donor-avatar {
+  width: 48px; height: 48px;
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800;
+  font-size: 18px;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+/* ─── FOOTER ─── */
+.site-footer {
+  background: #080808;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0d0d0d; }
+::-webkit-scrollbar-thumb { background: rgba(220,38,38,0.4); border-radius: 99px; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 576px) {
+  .auth-card { padding: 28px 20px; border-radius: 18px; }
+  .glass-panel { padding: 20px 16px; }
+}
+@media (max-width: 768px) {
+  .glass-table thead { display: none; }
+  .glass-table tbody td {
+    display: block;
+    text-align: right;
+    padding: 8px 14px;
+  }
+  .glass-table tbody td::before {
+    content: attr(data-label);
+    float: left;
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 700;
+  }
+  .glass-table tbody td:first-child { border-radius: 10px 10px 0 0; }
+  .glass-table tbody td:last-child { border-radius: 0 0 10px 10px; }
+}

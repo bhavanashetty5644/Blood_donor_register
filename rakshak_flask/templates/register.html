@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}Register — RAKSHAK{% endblock %}
+
+{% block content %}
+<div class="auth-page" style="padding:90px 20px 40px;">
+  <div class="auth-card auth-card-wide">
+
+    <div class="text-center mb-4">
+      <div class="auth-logo">🩸 RAKSHAK</div>
+      <div class="auth-tagline">Blood Donor Registry</div>
+      <h2 class="auth-heading">Become a Donor</h2>
+      <p class="auth-sub">Register and start saving lives today</p>
+    </div>
+
+    <form method="POST" action="{{ url_for('auth.register') }}" id="regForm" novalidate>
+
+      <div class="row g-3">
+        <div class="col-12">
+          <label class="form-label">Full Name</label>
+          <input type="text" name="full_name" class="glass-input" placeholder="Bhavana Shetty" required minlength="2"/>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Email Address</label>
+          <input type="email" name="email" class="glass-input" placeholder="you@example.com" required/>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Phone Number</label>
+          <input type="tel" name="phone" class="glass-input" placeholder="+91 98765 43210" pattern="[0-9+\-\s]{7,15}" required/>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Password</label>
+          <div class="position-relative">
+            <input type="password" name="password" id="pw1" class="glass-input pe-5" placeholder="Min. 6 characters" required minlength="6"/>
+            <button type="button" onclick="togglePwd('pw1','eye1')" class="btn-eye"><i class="bi bi-eye" id="eye1"></i></button>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Confirm Password</label>
+          <div class="position-relative">
+            <input type="password" name="confirm_password" id="pw2" class="glass-input pe-5" placeholder="Repeat password" required/>
+            <button type="button" onclick="togglePwd('pw2','eye2')" class="btn-eye"><i class="bi bi-eye" id="eye2"></i></button>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">Blood Group</label>
+          <select name="blood_group" class="glass-select" required>
+            <option value="" disabled selected>Select</option>
+            {% for bg in ['A+','A-','B+','B-','AB+','AB-','O+','O-'] %}
+              <option value="{{ bg }}">{{ bg }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">City</label>
+          <input type="text" name="city" class="glass-input" placeholder="Bengaluru" required/>
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">State</label>
+          <input type="text" name="state" class="glass-input" placeholder="Karnataka" required/>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <button type="submit" class="btn-rakshak" id="regBtn">
+          <i class="bi bi-heart-fill me-2"></i>Register & Send OTP
+        </button>
+      </div>
+
+    </form>
+
+    <hr class="divider">
+
+    <p class="text-center mb-0" style="font-size:14px;color:rgba(255,255,255,0.5);">
+      Already have an account?
+      <a href="{{ url_for('auth.login') }}" class="text-danger" style="font-weight:600;">Sign In</a>
+    </p>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<style>
+  .btn-eye {
+    position:absolute; right:14px; top:50%; transform:translateY(-50%);
+    background:none; border:none; color:rgba(255,255,255,0.5); cursor:pointer; padding:0; font-size:18px;
+  }
+  .btn-eye:hover { color:#fff; }
+</style>
+<script>
+  function togglePwd(fieldId, iconId) {
+    const f = document.getElementById(fieldId);
+    const i = document.getElementById(iconId);
+    if (f.type === 'password') { f.type = 'text'; i.className = 'bi bi-eye-slash'; }
+    else { f.type = 'password'; i.className = 'bi bi-eye'; }
+  }
+
+  document.getElementById('regForm').addEventListener('submit', function(e) {
+    const pw1 = document.getElementById('pw1').value;
+    const pw2 = document.getElementById('pw2').value;
+    if (pw1 !== pw2) {
+      e.preventDefault();
+      alert('Passwords do not match!');
+      return;
+    }
+    const btn = document.getElementById('regBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Registering...';
+  });
+</script>
+{% endblock %}

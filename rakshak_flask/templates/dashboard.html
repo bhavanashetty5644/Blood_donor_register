@@ -1,0 +1,208 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — RAKSHAK{% endblock %}
+
+{% block content %}
+<div class="page-wrap">
+  <div class="container py-5">
+
+    <!-- GREETING -->
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4">
+      <div>
+        <p class="section-eyebrow mb-1">Welcome back</p>
+        <h2 class="section-heading mb-0">{{ session.get('full_name', 'Donor') }} 👋</h2>
+        {% if session.get('blood_group') %}
+          <p style="color:rgba(255,255,255,0.5);font-size:14px;margin-top:4px;">
+            Blood Group: <span class="blood-badge">{{ session.get('blood_group') }}</span>
+          </p>
+        {% endif %}
+      </div>
+      <div class="d-flex gap-2 flex-wrap">
+        <a href="{{ url_for('donor.search') }}" class="btn-glass">
+          <i class="bi bi-search-heart"></i> Find Donors
+        </a>
+        <a href="{{ url_for('emergency.emergency') }}" class="btn-rakshak" style="width:auto;padding:10px 20px;">
+          <i class="bi bi-exclamation-triangle-fill"></i> Emergency
+        </a>
+      </div>
+    </div>
+
+    <!-- STATS ROW -->
+    <div class="row g-3 mb-5">
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="stat-num">{{ stats.donors }}</div>
+          <div class="stat-label">Registered Donors</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="stat-num">{{ stats.verified }}</div>
+          <div class="stat-label">Verified Donors</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="stat-num">{{ stats.cities }}</div>
+          <div class="stat-label">Cities Covered</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="stat-num">{{ stats.requests }}</div>
+          <div class="stat-label">Blood Requests</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <!-- PROFILE CARD -->
+      {% if profile %}
+      <div class="col-lg-4">
+        <div class="glass-panel h-100">
+          <div class="section-eyebrow mb-3">My Profile</div>
+          <div class="d-flex align-items-center gap-3 mb-4">
+            <div class="donor-avatar" style="width:56px;height:56px;font-size:22px;">
+              {{ profile.full_name[0].upper() }}
+            </div>
+            <div>
+              <div style="font-weight:700;font-size:17px;">{{ profile.full_name }}</div>
+              <div style="color:rgba(255,255,255,0.5);font-size:13px;">{{ profile.email }}</div>
+            </div>
+          </div>
+          <div class="d-flex flex-column gap-2">
+            <div class="d-flex justify-content-between align-items-center py-2 border-bottom" style="border-color:rgba(255,255,255,0.07)!important;">
+              <span style="color:rgba(255,255,255,0.5);font-size:13px;">Blood Group</span>
+              <span class="blood-badge">{{ profile.blood_group }}</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center py-2 border-bottom" style="border-color:rgba(255,255,255,0.07)!important;">
+              <span style="color:rgba(255,255,255,0.5);font-size:13px;">Phone</span>
+              <span style="font-size:14px;">{{ profile.phone or '—' }}</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center py-2 border-bottom" style="border-color:rgba(255,255,255,0.07)!important;">
+              <span style="color:rgba(255,255,255,0.5);font-size:13px;">City</span>
+              <span style="font-size:14px;">{{ profile.city or '—' }}</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center py-2 border-bottom" style="border-color:rgba(255,255,255,0.07)!important;">
+              <span style="color:rgba(255,255,255,0.5);font-size:13px;">State</span>
+              <span style="font-size:14px;">{{ profile.state or '—' }}</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center py-2">
+              <span style="color:rgba(255,255,255,0.5);font-size:13px;">Status</span>
+              {% if profile.availability == 'available' %}
+                <span class="badge-available">✓ Available</span>
+              {% else %}
+                <span class="badge-unavailable">Unavailable</span>
+              {% endif %}
+            </div>
+          </div>
+
+          <!-- TOGGLE AVAILABILITY -->
+          <form method="POST" action="{{ url_for('donor.toggle_availability') }}" class="mt-4">
+            {% if profile.availability == 'available' %}
+              <input type="hidden" name="availability" value="unavailable"/>
+              <button type="submit" class="btn-glass w-100" style="justify-content:center;">
+                <i class="bi bi-toggle-on"></i> Set as Unavailable
+              </button>
+            {% else %}
+              <input type="hidden" name="availability" value="available"/>
+              <button type="submit" class="btn-rakshak" style="font-size:14px;">
+                <i class="bi bi-toggle-off"></i> Set as Available
+              </button>
+            {% endif %}
+          </form>
+        </div>
+      </div>
+      {% endif %}
+
+      <!-- RECENT REQUESTS -->
+      <div class="col-lg-{% if profile %}8{% else %}12{% endif %}">
+        <div class="glass-panel">
+          <div class="d-flex align-items-center justify-content-between mb-4">
+            <div class="section-eyebrow mb-0">Recent Blood Requests</div>
+            <a href="{{ url_for('emergency.emergency') }}" class="btn-danger-glass">
+              <i class="bi bi-plus-circle me-1"></i>Post Request
+            </a>
+          </div>
+
+          {% if requests %}
+            <div class="table-responsive">
+              <table class="glass-table">
+                <thead>
+                  <tr>
+                    <th>Blood Group</th>
+                    <th>City</th>
+                    <th>Hospital</th>
+                    <th>Contact</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for req in requests[:10] %}
+                  <tr>
+                    <td data-label="Blood"><span class="blood-badge">{{ req.blood_group }}</span></td>
+                    <td data-label="City">{{ req.city }}</td>
+                    <td data-label="Hospital">{{ req.hospital_name or '—' }}</td>
+                    <td data-label="Contact">{{ req.contact or '—' }}</td>
+                    <td data-label="Status">
+                      {% if req.status == 'pending' %}
+                        <span class="badge-pending">Pending</span>
+                      {% elif req.status == 'active' %}
+                        <span class="badge-available">Active</span>
+                      {% else %}
+                        <span class="badge-unavailable">Fulfilled</span>
+                      {% endif %}
+                    </td>
+                    <td data-label="Date" style="color:rgba(255,255,255,0.4);font-size:12px;">
+                      {{ req.created_at.strftime('%d %b %Y') if req.created_at else '—' }}
+                    </td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          {% else %}
+            <div class="text-center py-5" style="color:rgba(255,255,255,0.3);">
+              <i class="bi bi-inbox fs-1 d-block mb-3"></i>
+              No blood requests yet.<br>
+              <a href="{{ url_for('emergency.emergency') }}" class="text-danger">Post the first emergency request →</a>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <!-- QUICK ACTIONS -->
+    <div class="row g-3 mt-2">
+      <div class="col-md-4">
+        <a href="{{ url_for('donor.search') }}" class="glass-panel d-flex align-items-center gap-3 text-decoration-none" style="transition:all 0.3s;">
+          <div style="font-size:32px;">🔍</div>
+          <div>
+            <div style="font-weight:700;color:#fff;">Find Donors</div>
+            <div style="font-size:13px;color:rgba(255,255,255,0.4);">Search by blood group & city</div>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-4">
+        <a href="{{ url_for('emergency.emergency') }}" class="glass-panel d-flex align-items-center gap-3 text-decoration-none" style="border-color:rgba(220,38,38,0.2);transition:all 0.3s;">
+          <div style="font-size:32px;">🚨</div>
+          <div>
+            <div style="font-weight:700;color:#fff;">Emergency Request</div>
+            <div style="font-size:13px;color:rgba(255,255,255,0.4);">Alert all matching donors</div>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-4">
+        <a href="{{ url_for('auth.logout') }}" class="glass-panel d-flex align-items-center gap-3 text-decoration-none" style="transition:all 0.3s;">
+          <div style="font-size:32px;">👋</div>
+          <div>
+            <div style="font-weight:700;color:#fff;">Logout</div>
+            <div style="font-size:13px;color:rgba(255,255,255,0.4);">Sign out of your account</div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Login — RAKSHAK{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+  <div class="auth-card" style="position:relative;z-index:2;">
+
+    <div class="text-center mb-4">
+      <div class="auth-logo">🩸 RAKSHAK</div>
+      <div class="auth-tagline">Blood Donor Registry</div>
+      <h2 class="auth-heading">Welcome Back</h2>
+      <p class="auth-sub">Sign in to your donor account</p>
+    </div>
+
+    <form method="POST" action="{{ url_for('auth.login') }}" id="loginForm">
+      <div class="mb-3">
+        <label class="form-label">Email Address</label>
+        <input type="email" name="email" class="glass-input" placeholder="you@example.com" required autocomplete="email"/>
+      </div>
+      <div class="mb-4">
+        <label class="form-label">Password</label>
+        <div class="position-relative">
+          <input type="password" name="password" id="pwdField" class="glass-input pe-5" placeholder="Enter your password" required autocomplete="current-password"/>
+          <button type="button" onclick="togglePwd()" class="btn-eye">
+            <i class="bi bi-eye" id="eyeIcon"></i>
+          </button>
+        </div>
+      </div>
+      <button type="submit" class="btn-rakshak" id="loginBtn">
+        <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
+      </button>
+    </form>
+
+    <hr class="divider">
+
+    <p class="text-center mb-0" style="font-size:14px;color:rgba(255,255,255,0.5);">
+      Don't have an account?
+      <a href="{{ url_for('auth.register') }}" class="text-danger fw-600">Register as Donor</a>
+    </p>
+    <p class="text-center mt-2 mb-0" style="font-size:13px;color:rgba(255,255,255,0.35);">
+      Registered but not verified?
+      <a href="{{ url_for('auth.verify_otp') }}" class="text-warning">Verify OTP</a>
+    </p>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<style>
+  .btn-eye {
+    position:absolute; right:14px; top:50%; transform:translateY(-50%);
+    background:none; border:none; color:rgba(255,255,255,0.5); cursor:pointer; padding:0;
+    font-size:18px; line-height:1;
+  }
+  .btn-eye:hover { color:#fff; }
+  .fw-600 { font-weight:600; }
+</style>
+<script>
+  function togglePwd() {
+    const f = document.getElementById('pwdField');
+    const i = document.getElementById('eyeIcon');
+    if (f.type === 'password') { f.type = 'text'; i.className = 'bi bi-eye-slash'; }
+    else { f.type = 'password'; i.className = 'bi bi-eye'; }
+  }
+  document.getElementById('loginForm').addEventListener('submit', function() {
+    const btn = document.getElementById('loginBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Signing In...';
+  });
+</script>
+{% endblock %}

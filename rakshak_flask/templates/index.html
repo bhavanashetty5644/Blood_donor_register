@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RAKSHAK — Blood Donor Registry</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet"/>
+  <style>
+    /* ─── HERO ─── */
+    .hero-section {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0d0d0d 0%, #1a0000 40%, #3d0000 70%, #1a0000 100%);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(220,38,38,0.25) 0%, transparent 70%);
+      top: -150px; right: -150px;
+      border-radius: 50%;
+      animation: pulse-glow 4s ease-in-out infinite;
+    }
+    .hero-section::after {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(220,38,38,0.15) 0%, transparent 70%);
+      bottom: -100px; left: -100px;
+      border-radius: 50%;
+      animation: pulse-glow 6s ease-in-out infinite reverse;
+    }
+    @keyframes pulse-glow {
+      0%,100% { transform: scale(1); opacity: 0.7; }
+      50% { transform: scale(1.15); opacity: 1; }
+    }
+    .hero-content { position: relative; z-index: 2; }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(220,38,38,0.15);
+      border: 1px solid rgba(220,38,38,0.4);
+      color: #ff6b6b;
+      padding: 6px 18px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      margin-bottom: 20px;
+      backdrop-filter: blur(10px);
+    }
+    .hero-badge .dot {
+      width: 8px; height: 8px;
+      background: #ef4444;
+      border-radius: 50%;
+      animation: blink 1.5s ease-in-out infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+    .hero-title {
+      font-size: clamp(52px, 10vw, 110px);
+      font-weight: 900;
+      letter-spacing: -2px;
+      line-height: 1;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+    .hero-title .blood-word {
+      background: linear-gradient(135deg, #ef4444, #dc2626, #b91c1c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-subtitle {
+      font-size: clamp(16px, 2.5vw, 22px);
+      color: rgba(255,255,255,0.65);
+      font-weight: 300;
+      margin-bottom: 36px;
+      line-height: 1.6;
+    }
+    .hero-cta-group { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-hero-primary {
+      background: linear-gradient(135deg, #dc2626, #b91c1c);
+      color: #fff;
+      padding: 14px 32px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 16px;
+      border: none;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s;
+      box-shadow: 0 8px 25px rgba(220,38,38,0.35);
+    }
+    .btn-hero-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 35px rgba(220,38,38,0.5);
+      color: #fff;
+    }
+    .btn-hero-outline {
+      background: rgba(255,255,255,0.06);
+      color: #fff;
+      padding: 14px 32px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 16px;
+      border: 1px solid rgba(255,255,255,0.2);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s;
+      backdrop-filter: blur(10px);
+    }
+    .btn-hero-outline:hover {
+      background: rgba(255,255,255,0.12);
+      border-color: rgba(255,255,255,0.4);
+      color: #fff;
+      transform: translateY(-3px);
+    }
+    /* blood drop animation */
+    .drop-float {
+      position: absolute;
+      right: 8%;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 180px;
+      line-height: 1;
+      animation: float-drop 3s ease-in-out infinite;
+      filter: drop-shadow(0 0 40px rgba(220,38,38,0.5));
+      z-index: 2;
+    }
+    @keyframes float-drop {
+      0%,100%{transform:translateY(-50%) rotate(-5deg);}
+      50%{transform:translateY(calc(-50% - 20px)) rotate(5deg);}
+    }
+    .hero-stats-row {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+      margin-top: 48px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .hero-stat { text-align: left; }
+    .hero-stat-num {
+      font-size: 32px;
+      font-weight: 900;
+      color: #ef4444;
+      line-height: 1;
+    }
+    .hero-stat-lbl {
+      font-size: 12px;
+      color: rgba(255,255,255,0.5);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 4px;
+    }
+
+    /* ─── GLASS CARDS SECTION ─── */
+    .why-section {
+      background: linear-gradient(180deg, #0d0d0d 0%, #111 100%);
+      padding: 100px 0;
+    }
+    .section-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #ef4444;
+      margin-bottom: 12px;
+    }
+    .section-heading {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 14px;
+    }
+    .section-sub {
+      color: rgba(255,255,255,0.5);
+      font-size: 16px;
+      max-width: 520px;
+      margin: 0 auto 60px;
+    }
+    .glass-feature-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px;
+      padding: 32px 28px;
+      transition: all 0.35s;
+      height: 100%;
+      backdrop-filter: blur(10px);
+    }
+    .glass-feature-card:hover {
+      background: rgba(220,38,38,0.08);
+      border-color: rgba(220,38,38,0.3);
+      transform: translateY(-8px);
+      box-shadow: 0 20px 50px rgba(220,38,38,0.15);
+    }
+    .feature-icon {
+      width: 56px; height: 56px;
+      background: linear-gradient(135deg, rgba(220,38,38,0.2), rgba(220,38,38,0.05));
+      border: 1px solid rgba(220,38,38,0.3);
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+    .feature-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .feature-desc {
+      font-size: 14px;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.7;
+    }
+
+    /* ─── BLOOD GROUPS SECTION ─── */
+    .blood-groups-section {
+      background: #0a0a0a;
+      padding: 80px 0;
+    }
+    .blood-group-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 72px; height: 72px;
+      background: linear-gradient(135deg, rgba(220,38,38,0.15), rgba(220,38,38,0.05));
+      border: 2px solid rgba(220,38,38,0.3);
+      border-radius: 50%;
+      font-size: 18px;
+      font-weight: 800;
+      color: #ef4444;
+      transition: all 0.3s;
+    }
+    .blood-group-pill:hover {
+      background: linear-gradient(135deg, #dc2626, #b91c1c);
+      color: #fff;
+      border-color: #dc2626;
+      transform: scale(1.12);
+      box-shadow: 0 8px 24px rgba(220,38,38,0.4);
+    }
+
+    /* ─── CTA SECTION ─── */
+    .cta-section {
+      background: linear-gradient(135deg, #1a0000, #3d0000, #1a0000);
+      padding: 100px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* ─── NAV ─── */
+    .glass-nav {
+      background: rgba(10,10,10,0.7);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .brand-name { font-size: 22px; font-weight: 900; letter-spacing: 2px; }
+
+    /* flash container */
+    .flash-container {
+      position: fixed;
+      top: 80px;
+      right: 20px;
+      z-index: 9999;
+      max-width: 380px;
+    }
+    .flash-toast {
+      border-radius: 12px;
+      backdrop-filter: blur(10px);
+      font-size: 14px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    }
+    .site-footer {
+      background: #080808;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+  </style>
+</head>
+<body style="font-family:'Poppins',sans-serif; background:#0d0d0d;">
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg glass-nav fixed-top px-3 px-md-4">
+  <a class="navbar-brand fw-900 text-white d-flex align-items-center gap-2" href="{{ url_for('index') }}">
+    <span style="font-size:24px;">🩸</span>
+    <span class="brand-name">RAKSHAK</span>
+  </a>
+  <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+    <i class="bi bi-list fs-4"></i>
+  </button>
+  <div class="collapse navbar-collapse" id="navMain">
+    <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+      {% if session.get('user_id') %}
+        <li class="nav-item"><a class="nav-link text-white" href="{{ url_for('community.feed') }}"><i class="bi bi-people-fill me-1"></i>Community</a></li>
+        {% if session.get('role') == 'admin' %}
+          <li class="nav-item"><a class="nav-link text-white" href="{{ url_for('admin.admin_panel') }}"><i class="bi bi-shield-lock-fill me-1"></i>Admin</a></li>
+        {% else %}
+          <li class="nav-item"><a class="nav-link text-white" href="{{ url_for('donor.dashboard') }}"><i class="bi bi-speedometer2 me-1"></i>Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="{{ url_for('donor.search') }}"><i class="bi bi-search-heart me-1"></i>Find Donors</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="{{ url_for('emergency.emergency') }}"><i class="bi bi-exclamation-triangle-fill me-1 text-danger"></i>Emergency</a></li>
+        {% endif %}
+        <li class="nav-item ms-2">
+          <a class="btn btn-sm btn-outline-light px-3 rounded-pill" href="{{ url_for('auth.logout') }}">
+            <i class="bi bi-box-arrow-right me-1"></i>Logout
+          </a>
+        </li>
+      {% else %}
+        <li class="nav-item"><a class="nav-link text-white" href="{{ url_for('community.feed') }}"><i class="bi bi-people-fill me-1"></i>Community</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="{{ url_for('auth.login') }}">Login</a></li>
+        <li class="nav-item ms-2">
+          <a class="btn btn-danger btn-sm px-3 rounded-pill" href="{{ url_for('auth.register') }}">
+            <i class="bi bi-heart-fill me-1"></i>Register
+          </a>
+        </li>
+      {% endif %}
+    </ul>
+  </div>
+</nav>
+
+<!-- FLASH -->
+<div class="flash-container">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for cat, msg in messages %}
+      <div class="alert alert-{{ cat }} alert-dismissible fade show flash-toast">
+        {{ msg }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    {% endfor %}
+  {% endwith %}
+</div>
+
+<!-- HERO -->
+<section class="hero-section">
+  <div class="container py-5">
+    <div class="row align-items-center">
+      <div class="col-lg-7 hero-content" style="padding-top:80px;">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          INDIA'S BLOOD DONOR NETWORK
+        </div>
+        <h1 class="hero-title">
+          Give <span class="blood-word">Blood.</span><br>
+          Save Lives.
+        </h1>
+        <p class="hero-subtitle">
+          RAKSHAK connects verified blood donors with patients in critical need — instantly, reliably, and across every city in India.
+        </p>
+        <div class="hero-cta-group">
+          <a href="{{ url_for('auth.register') }}" class="btn-hero-primary">
+            <i class="bi bi-heart-fill"></i> Become a Donor
+          </a>
+          <a href="{{ url_for('auth.login') }}" class="btn-hero-outline">
+            <i class="bi bi-search-heart"></i> Find Donors
+          </a>
+        </div>
+        <div class="hero-stats-row">
+          <div class="hero-stat">
+            <div class="hero-stat-num" id="statDonors">0+</div>
+            <div class="hero-stat-lbl">Registered Donors</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num" id="statCities">0+</div>
+            <div class="hero-stat-lbl">Cities Covered</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num" id="statLives">0+</div>
+            <div class="hero-stat-lbl">Requests Posted</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5 d-none d-lg-block">
+        <div class="drop-float">🩸</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY RAKSHAK -->
+<section class="why-section">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="section-eyebrow">Why RAKSHAK</div>
+      <h2 class="section-heading">Every Second Counts</h2>
+      <p class="section-sub">We built RAKSHAK because blood emergencies can't wait. Here's how we help.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3">
+        <div class="glass-feature-card">
+          <div class="feature-icon">⚡</div>
+          <div class="feature-title">Instant Matching</div>
+          <div class="feature-desc">Find verified donors by blood group and city in seconds. Emergency alerts sent instantly via email.</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="glass-feature-card">
+          <div class="feature-icon">🔒</div>
+          <div class="feature-title">Verified Donors Only</div>
+          <div class="feature-desc">Every donor verifies their email via OTP. Only verified donors appear in search results.</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="glass-feature-card">
+          <div class="feature-icon">🚨</div>
+          <div class="feature-title">Emergency Alerts</div>
+          <div class="feature-desc">Post an emergency request and all matching donors in your city get an email immediately.</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="glass-feature-card">
+          <div class="feature-icon">🤝</div>
+          <div class="feature-title">Community Network</div>
+          <div class="feature-desc">Connect with other donors. Share your experience, build a network, and inspire more people to give hope.</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="glass-feature-card">
+          <div class="feature-icon">🇮🇳</div>
+          <div class="feature-title">Pan-India Support</div>
+          <div class="feature-desc">A unified platform for donors across Bharat. Built for speed, reliability, and maximum life-saving impact.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOOD GROUPS -->
+<section class="blood-groups-section">
+  <div class="container text-center">
+    <div class="section-eyebrow">All Blood Types</div>
+    <h2 class="section-heading">We Cover Every Group</h2>
+    <p class="section-sub mb-5">Donors registered for all 8 blood types across every city.</p>
+    <div class="d-flex flex-wrap justify-content-center gap-4">
+      {% for bg in ['A+','A-','B+','B-','AB+','AB-','O+','O-'] %}
+        <div class="blood-group-pill">{{ bg }}</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="why-section" style="padding:80px 0;">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="section-eyebrow">Process</div>
+      <h2 class="section-heading">How It Works</h2>
+    </div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-md-4">
+        <div class="glass-feature-card text-center">
+          <div class="feature-icon mx-auto mb-3" style="font-size:28px;">📝</div>
+          <div class="feature-title">1. Register</div>
+          <div class="feature-desc">Fill your details — name, blood group, city. Takes less than 2 minutes.</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="glass-feature-card text-center">
+          <div class="feature-icon mx-auto mb-3" style="font-size:28px;">✉️</div>
+          <div class="feature-title">2. Verify Email</div>
+          <div class="feature-desc">Enter the OTP sent to your inbox. Your profile becomes live and searchable.</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="glass-feature-card text-center">
+          <div class="feature-icon mx-auto mb-3" style="font-size:28px;">🩸</div>
+          <div class="feature-title">3. Save Lives</div>
+          <div class="feature-desc">Get emergency alerts when someone nearby needs your blood group. Respond. Save a life.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container text-center" style="position:relative;z-index:2;">
+    <h2 class="section-heading">Ready to Be a Hero?</h2>
+    <p style="color:rgba(255,255,255,0.6);font-size:18px;margin-bottom:36px;">
+      Join thousands of donors already saving lives across India.
+    </p>
+    <div class="d-flex gap-3 justify-content-center flex-wrap">
+      <a href="{{ url_for('auth.register') }}" class="btn-hero-primary" style="font-size:18px;padding:16px 40px;">
+        <i class="bi bi-heart-fill"></i> Register as Donor
+      </a>
+      <a href="{{ url_for('auth.login') }}" class="btn-hero-outline" style="font-size:18px;padding:16px 40px;">
+        <i class="bi bi-box-arrow-in-right"></i> Login
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer py-5">
+  <div class="container text-center">
+    <div style="font-size:32px;margin-bottom:8px;">🩸</div>
+    <div style="font-size:22px;font-weight:900;color:#fff;letter-spacing:3px;margin-bottom:12px;">RAKSHAK</div>
+    <div class="d-flex justify-content-center gap-3 mb-3 small">
+      <a href="{{ url_for('index') }}" class="text-white-50 text-decoration-none hover-white">Home</a>
+      <a href="{{ url_for('auth.register') }}" class="text-white-50 text-decoration-none hover-white">Become a Donor</a>
+      <a href="{{ url_for('admin.login') }}" class="text-white-50 text-decoration-none hover-white"><i class="bi bi-shield-lock me-1"></i>Admin Portal</a>
+    </div>
+    <p style="color:rgba(255,255,255,0.4);font-size:14px;margin-bottom:0;">Give Blood. Give Hope. Save Lives. &nbsp;·&nbsp; © 2025 RAKSHAK Blood Donor Registry</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Animate stats counter
+async function loadStats() {
+  try {
+    const r = await fetch('/api/stats');
+    const d = await r.json();
+    animateCount('statDonors', d.donors || 0, '+');
+    animateCount('statCities', d.cities || 0, '+');
+    animateCount('statLives', d.requests || 0, '+');
+  } catch(e) {
+    ['statDonors','statCities','statLives'].forEach(id => {
+      document.getElementById(id).textContent = '0+';
+    });
+  }
+}
+function animateCount(id, target, suffix='') {
+  const el = document.getElementById(id);
+  if (!el) return;
+  let current = 0;
+  const step = Math.max(1, Math.floor(target / 40));
+  const timer = setInterval(() => {
+    current = Math.min(current + step, target);
+    el.textContent = current + suffix;
+    if (current >= target) clearInterval(timer);
+  }, 40);
+}
+loadStats();
+</script>
+</body>
+</html>

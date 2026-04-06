@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Emergency Request — RAKSHAK{% endblock %}
+
+{% block content %}
+<div class="page-wrap">
+  <div class="container py-5">
+
+    <div class="row justify-content-center">
+      <div class="col-lg-7">
+
+        <!-- HEADER -->
+        <div class="text-center mb-4">
+          <div style="font-size:64px;animation:pulse 1.5s ease-in-out infinite;">🚨</div>
+          <div class="section-eyebrow mt-2">Emergency Alert</div>
+          <h2 class="section-heading">Post Blood Request</h2>
+          <p style="color:rgba(255,255,255,0.5);font-size:15px;max-width:460px;margin:0 auto;">
+            All matching verified donors in your city will be notified by email immediately.
+          </p>
+        </div>
+
+        <!-- ALERT BOX -->
+        <div style="background:rgba(220,38,38,0.08);border:1px solid rgba(220,38,38,0.25);border-radius:14px;padding:16px 20px;margin-bottom:28px;display:flex;align-items:flex-start;gap:12px;">
+          <i class="bi bi-info-circle-fill text-danger mt-1" style="flex-shrink:0;"></i>
+          <p style="font-size:13px;color:rgba(255,255,255,0.6);margin:0;">
+            Use this form only for genuine medical emergencies. An automated email alert will be sent to every donor with matching blood type and city.
+          </p>
+        </div>
+
+        <!-- FORM -->
+        <div class="glass-panel">
+          <form method="POST" action="{{ url_for('emergency.emergency') }}" id="emergForm">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Blood Group Required <span class="text-danger">*</span></label>
+                <select name="blood_group" class="glass-select" required>
+                  <option value="" disabled selected>Select blood group</option>
+                  {% for bg in ['A+','A-','B+','B-','AB+','AB-','O+','O-'] %}
+                    <option value="{{ bg }}">{{ bg }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">City <span class="text-danger">*</span></label>
+                <input type="text" name="city" class="glass-input" placeholder="e.g. Bengaluru" required/>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Hospital Name</label>
+                <input type="text" name="hospital_name" class="glass-input" placeholder="e.g. Manipal Hospital, Whitefield"/>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Contact Number</label>
+                <input type="tel" name="contact" class="glass-input" placeholder="e.g. +91 98765 43210"/>
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <button type="submit" class="btn-rakshak" id="emergBtn" style="background:linear-gradient(135deg,#dc2626,#7f1d1d);">
+                <i class="bi bi-send-exclamation-fill me-2"></i>Send Emergency Alert to All Matching Donors
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="text-center mt-4">
+          <a href="{{ url_for('donor.dashboard') }}" class="btn-glass">
+            <i class="bi bi-arrow-left me-1"></i>Back to Dashboard
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<style>
+  @keyframes pulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.12);} }
+</style>
+<script>
+  document.getElementById('emergForm').addEventListener('submit', function() {
+    const btn = document.getElementById('emergBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Sending Alerts...';
+  });
+</script>
+{% endblock %}
